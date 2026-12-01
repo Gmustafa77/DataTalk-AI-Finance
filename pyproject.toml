@@ -1,0 +1,30 @@
+[project]
+name = "datatalk-ai-finance"
+version = "2.0.0"
+description = "DataTalk.AI - conversational analytics for the loan portfolio (finance edition)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "streamlit>=1.40",
+    "pandas>=2.0,<3",
+    "numpy>=1.26",
+    "pyarrow>=14",
+    "plotly>=5.20",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "python-dotenv>=1.0",
+    "sqlglot>=25",
+    "groq>=0.9",
+    "databricks-sql-connector>=3.0",
+    "rapidfuzz>=3.0",
+    "streamlit-mic-recorder>=0.0.8",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="hdr" x1="0" x2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".12"/></filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#f8fafc"/>
+  <rect width="1200" height="76" fill="url(#hdr)"/>
+  <text x="40" y="40" fill="#fff" font-size="24" font-weight="700">DataTalk.AI — How a question becomes an answer</text>
+  <text x="40" y="62" fill="#bfdbfe" font-size="14">Loan-portfolio question → governed SQL → verified insight, in seconds</text>
+
+  <g font-size="13" text-anchor="middle">
+    <!-- row 1 -->
+    <g filter="url(#sh)"><rect x="30" y="110" width="160" height="110" rx="14" fill="#fff" stroke="#cbd5e1"/></g>
+    <text x="110" y="142" font-size="26">💬</text><text x="110" y="170" font-weight="700" font-size="14" fill="#0f172a">1. Ask</text>
+    <text x="110" y="190" fill="#475569">text · voice · quick action</text><text x="110" y="208" fill="#475569">"30+ DPD rate by city?"</text>
+
+    <g filter="url(#sh)"><rect x="225" y="110" width="160" height="110" rx="14" fill="#fff" stroke="#cbd5e1"/></g>
+    <text x="305" y="142" font-size="26">⚡</text><text x="305" y="170" font-weight="700" font-size="14" fill="#0f172a">2. Fast check</text>
+    <text x="305" y="190" fill="#475569">Q&amp;A cache or</text><text x="305" y="208" fill="#475569">instant quick action</text>
+
+    <g filter="url(#sh)"><rect x="420" y="110" width="160" height="110" rx="14" fill="#eff6ff" stroke="#93c5fd"/></g>
+    <text x="500" y="142" font-size="26">🧭</text><text x="500" y="170" font-weight="700" font-size="14" fill="#1d4ed8">3. Plan</text>
+    <text x="500" y="190" fill="#475569">split into sub-questions</text><text x="500" y="208" fill="#475569">metrics · filters · dates</text>
+
+    <g filter="url(#sh)"><rect x="615" y="110" width="160" height="110" rx="14" fill="#eff6ff" stroke="#93c5fd"/></g>
+    <text x="695" y="142" font-size="26">🧮</text><text x="695" y="170" font-weight="700" font-size="14" fill="#1d4ed8">4. Write SQL</text>
+    <text x="695" y="190" fill="#475569">certified finance</text><text x="695" y="208" fill="#475569">metric dictionary</text>
+
+    <g filter="url(#sh)"><rect x="810" y="110" width="160" height="110" rx="14" fill="#fef2f2" stroke="#fca5a5"/></g>
+    <text x="890" y="142" font-size="26">🛡️</text><text x="890" y="170" font-weight="700" font-size="14" fill="#b91c1c">5. Guard</text>
+    <text x="890" y="190" fill="#475569">SELECT-only · approved</text><text x="890" y="208" fill="#475569">table &amp; columns · row cap</text>
+
+    <g filter="url(#sh)"><rect x="1005" y="110" width="165" height="110" rx="14" fill="#fff7ed" stroke="#fdba74"/></g>
+    <text x="1087" y="142" font-size="26">🗄️</text><text x="1087" y="170" font-weight="700" font-size="14" fill="#c2410c">6. Execute</text>
+    <text x="1087" y="190" fill="#475569">Databricks or</text><text x="1087" y="208" fill="#475569">local CSV engine</text>
+
+    <!-- row 2 (right to left) -->
+    <g filter="url(#sh)"><rect x="1005" y="300" width="165" height="110" rx="14" fill="#fff" stroke="#cbd5e1"/></g>
+    <text x="1087" y="332" font-size="26">📊</text><text x="1087" y="360" font-weight="700" font-size="14" fill="#0f172a">7. Visualise</text>
+    <text x="1087" y="380" fill="#475569">best chart chosen</text><text x="1087" y="398" fill="#475569">+ switchable views</text>
+
+    <g filter="url(#sh)"><rect x="770" y="300" width="200" height="110" rx="14" fill="#ecfdf5" stroke="#86efac"/></g>
+    <text x="870" y="332" font-size="26">🔍</text><text x="870" y="360" font-weight="700" font-size="14" fill="#047857">8. Evidence &amp; insight</text>
+    <text x="870" y="380" fill="#475569">medians · gaps · outliers</text><text x="870" y="398" fill="#475569">trend · ₹ exposure at risk</text>
+
+    <g filter="url(#sh)"><rect x="535" y="300" width="200" height="110" rx="14" fill="#ecfdf5" stroke="#86efac"/></g>
+    <text x="635" y="332" font-size="26">✅</text><text x="635" y="360" font-weight="700" font-size="14" fill="#047857">9. Verify &amp; compose</text>
+    <text x="635" y="380" fill="#475569">every number checked</text><text x="635" y="398" fill="#475569">against SQL results</text>
+
+    <g filter="url(#sh)"><rect x="300" y="300" width="200" height="110" rx="14" fill="#fff" stroke="#cbd5e1"/></g>
+    <text x="400" y="332" font-size="26">🧾</text><text x="400" y="360" font-weight="700" font-size="14" fill="#0f172a">10. Answer</text>
+    <text x="400" y="380" fill="#475569">headline · table · charts</text><text x="400" y="398" fill="#475569">impact · actions · SQL</text>
+
+    <g filter="url(#sh)"><rect x="30" y="300" width="230" height="110" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/></g>
+    <text x="145" y="332" font-size="26">📤</text><text x="145" y="360" font-weight="700" font-size="14" fill="#6d28d9">11. Share &amp; remember</text>
+    <text x="145" y="380" fill="#475569">Outlook draft · CSV (PIN)</text><text x="145" y="398" fill="#475569">cached for repeat questions</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ar)">
+    <line x1="192" y1="165" x2="221" y2="165"/><line x1="387" y1="165" x2="416" y2="165"/>
+    <line x1="582" y1="165" x2="611" y2="165"/><line x1="777" y1="165" x2="806" y2="165"/>
+    <line x1="972" y1="165" x2="1001" y2="165"/>
+    <line x1="1087" y1="222" x2="1087" y2="296"/>
+    <line x1="1003" y1="355" x2="974" y2="355"/><line x1="768" y1="355" x2="739" y2="355"/>
+    <line x1="533" y1="355" x2="504" y2="355"/><line x1="298" y1="355" x2="264" y2="355"/>
+  </g>
+  <path d="M305 222 C305 270, 400 270, 400 296" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#ar)"/>
+  <text x="250" y="268" font-size="12" fill="#16a34a" font-weight="600">cache / quick-action hit → instant answer</text>
+  <path d="M890 222 C890 262, 695 262, 695 224" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#ar)"/>
+  <text x="792" y="276" font-size="12" fill="#dc2626" font-weight="600" text-anchor="middle">rejected → auto-repair</text>
+
+  <rect x="30" y="450" width="1140" height="80" rx="14" fill="#fff" stroke="#e2e8f0"/>
+  <g font-size="13" fill="#334155">
+    <text x="50" y="478" font-weight="700" fill="#0f172a">Built-in safeguards</text>
+    <text x="50" y="504">🔒 Read-only SQL on one approved table   •   🧾 Rates always shown with their denominators (decided apps / booked loans)   •   🙈 Loan &amp; customer IDs never cached</text>
+    <text x="50" y="524">♻️ Graceful fallbacks if the AI is unavailable   •   🎯 Deterministic, repeatable answers (temperature 0 + memo)   •   🚫 Off-topic questions get guidance, not SQL</text>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="hdr" x1="0" x2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".12"/></filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#f8fafc"/>
+  <rect width="1200" height="84" fill="url(#hdr)"/>
+  <text x="40" y="42" fill="#fff" font-size="26" font-weight="700">DataTalk.AI — Loan Portfolio Intelligence</text>
+  <text x="40" y="68" fill="#bfdbfe" font-size="15">Ask questions in plain English · governed SQL · evidence-backed insights · executive dashboards</text>
+
+  <!-- Users -->
+  <g filter="url(#sh)">
+    <rect x="40" y="120" width="230" height="470" rx="16" fill="#fff" stroke="#e2e8f0"/>
+  </g>
+  <text x="155" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Who uses it</text>
+  <g font-size="14" fill="#334155">
+    <rect x="62" y="178" width="186" height="74" rx="10" fill="#eff6ff"/><text x="155" y="208" text-anchor="middle" font-weight="600">Credit Risk</text><text x="155" y="230" text-anchor="middle" font-size="12" fill="#64748b">DPD · NPA · risk bands</text>
+    <rect x="62" y="266" width="186" height="74" rx="10" fill="#ecfdf5"/><text x="155" y="296" text-anchor="middle" font-weight="600">Lending / Sales</text><text x="155" y="318" text-anchor="middle" font-size="12" fill="#64748b">approvals · channels · cities</text>
+    <rect x="62" y="354" width="186" height="74" rx="10" fill="#fffbeb"/><text x="155" y="384" text-anchor="middle" font-weight="600">Finance Leaders</text><text x="155" y="406" text-anchor="middle" font-size="12" fill="#64748b">disbursed · outstanding · yield</text>
+    <rect x="62" y="442" width="186" height="74" rx="10" fill="#f5f3ff"/><text x="155" y="472" text-anchor="middle" font-weight="600">Collections</text><text x="155" y="494" text-anchor="middle" font-size="12" fill="#64748b">watchlist · recovery owners</text>
+    <text x="155" y="560" text-anchor="middle" font-size="12" fill="#64748b">Login · role-based export PIN</text>
+  </g>
+
+  <!-- Platform -->
+  <g filter="url(#sh)"><rect x="310" y="120" width="580" height="470" rx="16" fill="#fff" stroke="#e2e8f0"/></g>
+  <text x="600" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">DataTalk.AI platform</text>
+  <g font-size="14">
+    <rect x="334" y="178" width="532" height="112" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="354" y="204" font-weight="700" fill="#1d4ed8">🤖 AI Assistant (multi-agent)</text>
+    <text x="354" y="228" fill="#334155" font-size="13">Planner → SQL Agent → SQL Guard → Executor → Charts → Insight Composer → Response</text>
+    <text x="354" y="250" fill="#334155" font-size="13">Text or voice · multi-part questions · 18 instant quick actions (no AI cost)</text>
+    <text x="354" y="272" fill="#334155" font-size="13">Q&amp;A cache + LLM memo → repeated questions answered without extra AI calls</text>
+
+    <rect x="334" y="304" width="256" height="128" rx="12" fill="#ecfdf5" stroke="#bbf7d0"/>
+    <text x="350" y="330" font-weight="700" fill="#047857">📊 Dashboards</text>
+    <text x="350" y="354" fill="#334155" font-size="13">Deep Dive (12 dimensions)</text>
+    <text x="350" y="374" fill="#334155" font-size="13">Credit Decision Intelligence</text>
+    <text x="350" y="394" fill="#334155" font-size="13">Data Explorer · CSV export</text>
+    <text x="350" y="414" fill="#334155" font-size="13">Documentation</text>
+
+    <rect x="610" y="304" width="256" height="128" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="626" y="330" font-weight="700" fill="#b91c1c">🛡️ Risk &amp; Findings</text>
+    <text x="626" y="354" fill="#334155" font-size="13">Risk index · 8 KPI cards</text>
+    <text x="626" y="374" fill="#334155" font-size="13">Findings · risk register</text>
+    <text x="626" y="394" fill="#334155" font-size="13">Loan watchlist · Outlook drafts</text>
+    <text x="626" y="414" fill="#334155" font-size="13">7 statistical anomaly detectors</text>
+
+    <rect x="334" y="446" width="532" height="122" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="354" y="472" font-weight="700" fill="#0f172a">Certified finance KPIs</text>
+    <g font-size="13" fill="#334155">
+      <text x="354" y="498">• Approval / rejection rate</text><text x="610" y="498">• 30+ DPD (PAR30) rate</text>
+      <text x="354" y="520">• Disbursed amount (₹)</text><text x="610" y="520">• NPA rate (&gt; 90 DPD)</text>
+      <text x="354" y="542">• Outstanding balance (₹)</text><text x="610" y="542">• Avg credit score · interest · DTI</text>
+    </g>
+  </g>
+
+  <!-- Data -->
+  <g filter="url(#sh)"><rect x="930" y="120" width="230" height="470" rx="16" fill="#fff" stroke="#e2e8f0"/></g>
+  <text x="1045" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Governed data</text>
+  <g font-size="13" fill="#334155" text-anchor="middle">
+    <rect x="952" y="178" width="186" height="96" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="1045" y="206" font-weight="700" font-size="14" fill="#c2410c">Databricks</text>
+    <text x="1045" y="228">loan_applications</text><text x="1045" y="248" font-size="12" fill="#64748b">read-only SQL warehouse</text>
+    <text x="1045" y="296" font-size="12" fill="#64748b">or (auto fallback)</text>
+    <rect x="952" y="310" width="186" height="96" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="1045" y="338" font-weight="700" font-size="14" fill="#334155">Local CSV</text>
+    <text x="1045" y="360">10,000 loans · 22 cols</text><text x="1045" y="380" font-size="12" fill="#64748b">in-process SQL engine</text>
+    <text x="1045" y="440" font-weight="600">Loan · customer · city</text>
+    <text x="1045" y="460" font-weight="600">status · amounts · rate</text>
+    <text x="1045" y="480" font-weight="600">credit score · DTI · DPD</text>
+    <text x="1045" y="500" font-weight="600">risk band · repayment</text>
+    <text x="1045" y="556" font-size="12" fill="#64748b">2023-01 → 2025-12</text>
+  </g>
+
+  <line x1="272" y1="355" x2="306" y2="355" stroke="#64748b" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="926" y1="300" x2="894" y2="300" stroke="#64748b" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="894" y1="410" x2="926" y2="410" stroke="#64748b" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="600" y="618" text-anchor="middle" font-size="12" fill="#64748b">Read-only by design · SELECT-only validation · customer identifiers never cached · every number traceable to SQL evidence</text>
+</svg>

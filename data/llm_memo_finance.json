@@ -1,0 +1,719 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-01T20:33:38+00:00",
+ "entries": {
+  "f8f8691bdaa8c146393b196fa9b53eca2ac47515014ca2b1b2fb4237105fc684": {
+   "purpose": "planner",
+   "created_at": "2026-12-01T17:14:07+00:00",
+   "value": {
+    "overall_status": "SUPPORTED",
+    "question_count": 1,
+    "sub_questions": [
+     {
+      "id": "q1",
+      "question_text": "Which loan type has the highest approval rate?",
+      "resolved_text": "",
+      "answerable": true,
+      "status": "SUPPORTED",
+      "reason": "",
+      "analysis_type": "ranking",
+      "grain": "none",
+      "dimensions": [
+       "Loan_Type"
+      ],
+      "metrics": [
+       "approval_rate"
+      ],
+      "filters": {
+       "Application_Date": {
+        "from": "2023-01-01",
+        "to": "2025-12-01"
+       }
+      },
+      "depends_on": [],
+      "dependency_note": "",
+      "expects_chart": true,
+      "chart_hint": "bar"
+     }
+    ]
+   }
+  },
+  "28ae73b504cdacada9e29ee9501337f4b0049dcc69b7f2a72742731735cd354a": {
+   "purpose": "sql_generation",
+   "created_at": "2026-12-01T17:14:25+00:00",
+   "value": {
+    "answerable": true,
+    "status": "SUPPORTED",
+    "reason": "",
+    "sql": "SELECT `Loan_Type`, SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed','Approved - Pending Disbursal') THEN 1 ELSE 0 END) AS `Approved Applications`, SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed','Approved - Pending Disbursal','Rejected') THEN 1 ELSE 0 END) AS `Decided Applications`, 100.0 * SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed','Approved - Pending Disbursal') THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed','Approved - Pending Disbursal','Rejected') THEN 1 ELSE 0 END), 0) AS `Approval Rate` FROM `my_catalog`.`default`.`finance_loan_dataset` WHERE `Application_Date` BETWEEN '2023-01-01' AND '2025-12-01' GROUP BY `Loan_Type` ORDER BY `Approval Rate` DESC, `Loan_Type` ASC LIMIT 10",
+    "intent": "Returns the approval rate per loan type, ranked highest to lowest, for applications between 2023-01-01 and 2025-12-01.",
+    "referenced_columns": [
+     "Loan_Type",
+     "Loan_Status",
+     "Application_Date"
+    ],
+    "filters_applied": {
+     "Application_Date": {
+      "from": "2023-01-01",
+      "to": "2025-12-01"
+     }
+    },
+    "grain": "none",
+    "dimensions": [
+     "Loan_Type"
+    ],
+    "measures": [
+     {
+      "column": "Approval Rate",
+      "type": "percentage",
+      "numerator": "Approved Applications",
+      "denominator": "Decided Applications"
+     }
+    ],
+    "expected_row_scale": "one row per loan type",
+    "is_aggregate": true,
+    "self_check": {
+     "columns_valid": true,
+     "denominators_valid": true,
+     "division_guarded": true,
+     "shape_matches_intent": true,
+     "order_deterministic": true
+    },
+    "repair_applied": ""
+   }
+  },
+  "66ec2b4bf70ba25645044f76b422b90dd5054ac8259457a52cc30acc3f5a0732": {
+   "purpose": "insight_narrative",
+   "created_at": "2026-12-01T17:14:52+00:00",
+   "value": {
+    "key_finding": "Personal Loan has the highest Approved Applications at 2,411, 1,287 above the median 1,124, and accounts for 37.6% of all approvals.",
+    "detailed_analysis": [
+     "Approved Applications span from 544 to 2,411, a spread of 1,867.",
+     "The runner‑up Home Loan has 1,403, 1,008 fewer than Personal Loan.",
+     "Only 2 of 5 combinations exceed the median 1,124, indicating a skewed distribution.",
+     "The coefficient of variation is 49.2%, showing high dispersion.",
+     "Personal Loan lies outside the IQR fences (213–2,117), marking it as an outlier."
+    ],
+    "business_impact": [
+     "Personal Loan’s 2,411 approvals represent 37.6% of the 6,409 total, concentrating 77.0% of approvals in the top three types and yielding an HHI of 2,483, which may elevate concentration risk.",
+     "With 3,547 decided applications (38.0% of all decisions), the high approval volume could strain underwriting resources and affect risk quality."
+    ],
+    "recommended_actions": [
+     {
+      "priority": "Immediate",
+      "action": "Review approval criteria for Personal Loan to ensure quality",
+      "owner": "Credit Risk Team",
+      "timeframe": "30 days",
+      "success_measure": "Reduce approvals by 5% to 2,286 while maintaining same share of total approvals",
+      "evidence_ids": [
+       "F11",
+       "F6",
+       "F4",
+       "F25"
+      ]
+     },
+     {
+      "priority": "Short-term",
+      "action": "Increase decision capacity for Personal Loan",
+      "owner": "Operations",
+      "timeframe": "60 days",
+      "success_measure": "Handle 10% more decided applications (3,547 to 3,902)",
+      "evidence_ids": [
+       "F19",
+       "F20",
+       "F18"
+      ]
+     },
+     {
+      "priority": "Strategic",
+      "action": "Diversify product mix to reduce concentration",
+      "owner": "Product Development",
+      "timeframe": "12 months",
+      "success_measure": "Bring top 3 share down to 70% of approvals",
+      "evidence_ids": [
+       "F26",
+       "F27"
+      ]
+     },
+     {
+      "priority": "Monitor",
+      "action": "Track approval rate trend monthly",
+      "owner": "Analytics",
+      "timeframe": "ongoing",
+      "success_measure": "Maintain approval rate within 5% of median",
+      "evidence_ids": [
+       "F4",
+       "F8"
+      ]
+     }
+    ]
+   }
+  },
+  "cd297cdc5995aaf0c622d21bfe5d6d8860edf2574a180944f41d85fcbe770372": {
+   "purpose": "planner",
+   "created_at": "2026-12-01T17:17:47+00:00",
+   "value": {
+    "overall_status": "SUPPORTED",
+    "question_count": 1,
+    "sub_questions": [
+     {
+      "id": "q1",
+      "question_text": "Which city has high disbursed amount but also a high 30+ DPD rate?",
+      "resolved_text": "",
+      "answerable": true,
+      "status": "SUPPORTED",
+      "reason": "",
+      "analysis_type": "breakdown",
+      "grain": "none",
+      "dimensions": [
+       "City"
+      ],
+      "metrics": [
+       "disbursed_amount",
+       "par30_rate"
+      ],
+      "filters": {},
+      "depends_on": [],
+      "dependency_note": "",
+      "expects_chart": true,
+      "chart_hint": "bar"
+     }
+    ]
+   }
+  },
+  "451bec41ca20c21ed5112a09d234269afaf164901aab86d4d90b62fd0c20defa": {
+   "purpose": "planner",
+   "created_at": "2026-12-01T20:03:19+00:00",
+   "value": {
+    "overall_status": "SUPPORTED",
+    "question_count": 2,
+    "sub_questions": [
+     {
+      "id": "q1",
+      "question_text": "Which city has the highest number of applications",
+      "resolved_text": "",
+      "answerable": true,
+      "status": "SUPPORTED",
+      "reason": "",
+      "analysis_type": "ranking",
+      "grain": "none",
+      "dimensions": [
+       "City"
+      ],
+      "metrics": [
+       "total_applications"
+      ],
+      "filters": {},
+      "depends_on": [],
+      "dependency_note": "",
+      "expects_chart": true,
+      "chart_hint": "bar"
+     },
+     {
+      "id": "q2",
+      "question_text": "what is its approval rate?",
+      "resolved_text": "",
+      "answerable": true,
+      "status": "SUPPORTED",
+      "reason": "",
+      "analysis_type": "metric",
+      "grain": "none",
+      "dimensions": [
+       "City"
+      ],
+      "metrics": [
+       "approval_rate"
+      ],
+      "filters": {},
+      "depends_on": [
+       "q1"
+      ],
+      "dependency_note": "Use city from q1 result",
+      "expects_chart": false,
+      "chart_hint": "none"
+     }
+    ]
+   }
+  },
+  "0191582bb9191774da7b1903f6e4b2e35ed506aca4879576417b613f4e83ddc6": {
+   "purpose": "sql_generation",
+   "created_at": "2026-12-01T20:03:45+00:00",
+   "value": {
+    "answerable": true,
+    "status": "SUPPORTED",
+    "reason": "",
+    "sql": "SELECT `City`, COUNT(`Loan_ID`) AS `Total Applications` FROM `my_catalog`.`default`.`finance_loan_dataset` GROUP BY `City` ORDER BY `Total Applications` DESC, `City` ASC LIMIT 1",
+    "intent": "Returns the city with the highest number of loan applications",
+    "referenced_columns": [
+     "City",
+     "Loan_ID"
+    ],
+    "filters_applied": {},
+    "grain": "none",
+    "dimensions": [
+     "City"
+    ],
+    "measures": [
+     {
+      "column": "Total Applications",
+      "type": "count",
+      "numerator": "Total Applications",
+      "denominator": null
+     }
+    ],
+    "expected_row_scale": "one row per city",
+    "is_aggregate": true,
+    "self_check": {
+     "columns_valid": true,
+     "denominators_valid": true,
+     "division_guarded": true,
+     "shape_matches_intent": true,
+     "order_deterministic": true
+    },
+    "repair_applied": ""
+   }
+  },
+  "47d5332c0264bf576979f0e795c023a7623d8ead0badac23a3ad1fc110e20a57": {
+   "purpose": "insight_narrative",
+   "created_at": "2026-12-01T20:03:55+00:00",
+   "value": {
+    "key_finding": "The available data shows a total of 877 applications, but city-level breakdown is not provided.",
+    "detailed_analysis": [
+     "The single aggregate figure of 877 applications offers no insight into geographic distribution or variation across cities."
+    ],
+    "business_impact": [
+     "Without city-level data, the impact on regional portfolio performance or allocation decisions cannot be assessed."
+    ],
+    "recommended_actions": [
+     {
+      "priority": "Immediate",
+      "action": "Request city-level application data from the data team",
+      "owner": "Data Analytics Team",
+      "timeframe": "within 2 weeks",
+      "success_measure": "Obtain city-level application counts",
+      "evidence_ids": [
+       "F1"
+      ]
+     },
+     {
+      "priority": "Short-term",
+      "action": "Analyze city-level data to identify top application cities",
+      "owner": "Credit Risk Team",
+      "timeframe": "within 4 weeks after data acquisition",
+      "success_measure": "Identify top 3 cities with application counts",
+      "evidence_ids": [
+       "F1"
+      ]
+     }
+    ]
+   }
+  },
+  "74179ecaa5c4f41ed562088ee8ec714e8685de477748556158d22d278472544a": {
+   "purpose": "response_validation",
+   "created_at": "2026-12-01T20:04:42+00:00",
+   "value": {
+    "verdict": "FAIL",
+    "defects": [
+     {
+      "check": "completeness",
+      "severity": "blocking",
+      "sub_question_id": "q1",
+      "offending_text": "The available data shows a total of 877 applications, but city-level breakdown is not provided.",
+      "explanation": "Answer does not provide the city with the highest number of applications."
+     },
+     {
+      "check": "completeness",
+      "severity": "blocking",
+      "sub_question_id": "q2",
+      "offending_text": "The AI service could not generate a query for this question. Please retry.",
+      "explanation": "Answer does not provide the approval rate."
+     }
+    ],
+    "unanswered_ids": [
+     "q1",
+     "q2"
+    ]
+   }
+  },
+  "7db1c573aa8fdb152271877def8746302b3cddab97dd6d505dca86ea873a027f": {
+   "purpose": "sql_generation",
+   "created_at": "2026-12-01T20:26:34+00:00",
+   "value": {
+    "answerable": true,
+    "status": "SUPPORTED",
+    "reason": "",
+    "sql": "SELECT `City`, SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed') THEN `Approved_Loan_Amount_INR` ELSE 0 END) AS `Disbursed Amount INR`, SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed') AND `Days_Past_Due` > 30 THEN 1 ELSE 0 END) AS `30+ DPD Loans`, SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed') THEN 1 ELSE 0 END) AS `Booked Loans`, ROUND(100.0 * SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed') AND `Days_Past_Due` > 30 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed') THEN 1 ELSE 0 END), 0), 2) AS `30+ DPD Rate` FROM `my_catalog`.`default`.`finance_loan_dataset` GROUP BY `City` ORDER BY `Disbursed Amount INR` DESC, `30+ DPD Rate` DESC LIMIT 1",
+    "intent": "Returns the city with the highest disbursed amount and the highest 30+ days past due rate, along with the disbursed amount, 30+ DPD loans, booked loans, and 30+ DPD rate.",
+    "referenced_columns": [
+     "City",
+     "Loan_Status",
+     "Approved_Loan_Amount_INR",
+     "Days_Past_Due"
+    ],
+    "filters_applied": {},
+    "grain": "none",
+    "dimensions": [
+     "City"
+    ],
+    "measures": [
+     {
+      "column": "Disbursed Amount INR",
+      "type": "numeric",
+      "numerator": null,
+      "denominator": null
+     },
+     {
+      "column": "30+ DPD Rate",
+      "type": "percentage",
+      "numerator": "30+ DPD Loans",
+      "denominator": "Booked Loans"
+     }
+    ],
+    "expected_row_scale": "one row",
+    "is_aggregate": true,
+    "self_check": {
+     "columns_valid": true,
+     "denominators_valid": true,
+     "division_guarded": true,
+     "shape_matches_intent": true,
+     "order_deterministic": true
+    },
+    "repair_applied": ""
+   }
+  },
+  "d7e9b999e5ac7c252e750fabaca38d2252920c7d69088add2ef5f946c1311d80": {
+   "purpose": "planner",
+   "created_at": "2026-12-01T20:30:38+00:00",
+   "value": {
+    "overall_status": "SUPPORTED",
+    "question_count": 1,
+    "sub_questions": [
+     {
+      "id": "q1",
+      "question_text": "How many loan applications were received each month?",
+      "resolved_text": "",
+      "answerable": true,
+      "status": "SUPPORTED",
+      "reason": "",
+      "analysis_type": "trend",
+      "grain": "month",
+      "dimensions": [],
+      "metrics": [
+       "total_applications"
+      ],
+      "filters": {
+       "Application_Date": {
+        "from": "2023-01-01",
+        "to": "2025-12-01"
+       }
+      },
+      "depends_on": [],
+      "dependency_note": "",
+      "expects_chart": true,
+      "chart_hint": "line"
+     }
+    ]
+   }
+  },
+  "47c97af73bf969b9597365abff1c977307b2cadc2036010082182954efc032ee": {
+   "purpose": "sql_generation",
+   "created_at": "2026-12-01T20:30:57+00:00",
+   "value": {
+    "answerable": true,
+    "status": "SUPPORTED",
+    "reason": "",
+    "sql": "SELECT date_format(`Application_Date`, 'yyyy-MM') AS `Month`, COUNT(`Loan_ID`) AS `Total Applications` FROM `my_catalog`.`default`.`finance_loan_dataset` WHERE `Application_Date` >= '2023-01-01' AND `Application_Date` <= '2025-12-01' GROUP BY `Month` ORDER BY `Month` ASC",
+    "intent": "Returns the number of loan applications received each month within the specified date range.",
+    "referenced_columns": [
+     "Loan_ID",
+     "Application_Date"
+    ],
+    "filters_applied": {
+     "Application_Date": {
+      "from": "2023-01-01",
+      "to": "2025-12-01"
+     }
+    },
+    "grain": "month",
+    "dimensions": [],
+    "measures": [
+     {
+      "column": "Total Applications",
+      "type": "count",
+      "numerator": "Total Applications",
+      "denominator": null
+     }
+    ],
+    "expected_row_scale": "one row per month",
+    "is_aggregate": true,
+    "self_check": {
+     "columns_valid": true,
+     "denominators_valid": true,
+     "division_guarded": true,
+     "shape_matches_intent": true,
+     "order_deterministic": true
+    },
+    "repair_applied": ""
+   }
+  },
+  "1be219f49ee49e9e90a415ede0e1eb402ba39b40c4c38f91318c25d2a37a244a": {
+   "purpose": "insight_narrative",
+   "created_at": "2026-12-01T20:31:16+00:00",
+   "value": {
+    "key_finding": "Total applications dropped from 274 in 2023‑01 to 12 in 2025‑12, a -95.6% change, and the latest month sits 95.7% below the 36‑period average of 277.8 [F4, F5, F17, F10]. The series peaked at 329 in 2024‑04 before falling to 12 in 2025‑12 [F8, F9].",
+    "detailed_analysis": [
+     "The range spanned 329 to 12, a spread of 317, against a 36‑period average of 277.8 [F8, F9, F10]. Standard deviation of 49.9 indicates moderate variability across months [F11]. A fitted linear slope of -1.5 per period captures the overall downward trend better than the first‑to‑last comparison alone [F12]. The largest single rise was +86 and the largest single fall -270, with 25 of 36 periods above the average, highlighting occasional spikes amid a declining trajectory [F14, F15, F16]."
+    ],
+    "business_impact": [
+     "The latest period is 95.7% below the 36‑period average, meaning capacity planned on the average would over‑provision for current demand [F17, F10]. The -262 drop in applications from 2023‑01 to 2025‑12 signals a potential loss of market share and idle resources [F4, F5]. Maintaining alignment between capacity and demand is critical to avoid unnecessary cost exposure [F5]."
+    ],
+    "recommended_actions": [
+     {
+      "priority": "Immediate",
+      "action": "Reassess marketing spend to align with the steep decline in applications",
+      "owner": "Marketing",
+      "timeframe": "Next 30 days",
+      "success_measure": "Reduce the month‑to‑month drop to less than 20% of the 36‑period average",
+      "evidence_ids": [
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "priority": "Short-term",
+      "action": "Adjust underwriting thresholds to capture higher‑quality leads",
+      "owner": "Underwriting",
+      "timeframe": "Next 60 days",
+      "success_measure": "Increase the proportion of applications above the 36‑period average to at least 70%",
+      "evidence_ids": [
+       "F16"
+      ]
+     },
+     {
+      "priority": "Strategic",
+      "action": "Implement a predictive model to forecast application volumes and adjust capacity planning",
+      "owner": "Analytics",
+      "timeframe": "Next 90 days",
+      "success_measure": "Align forecasted capacity within 10% of the 36‑period average",
+      "evidence_ids": [
+       "F12",
+       "F13"
+      ]
+     },
+     {
+      "priority": "Monitor",
+      "action": "Track month‑to‑month volatility and trigger alerts when standard deviation exceeds 60",
+      "owner": "Risk Management",
+      "timeframe": "Ongoing",
+      "success_measure": "Maintain standard deviation below 60 to avoid extreme swings",
+      "evidence_ids": [
+       "F11"
+      ]
+     }
+    ]
+   }
+  },
+  "4c8266845d99d6746f86216802e23ff07b10094d993ef4a4517f0599330b38ac": {
+   "purpose": "planner",
+   "created_at": "2026-12-01T20:32:51+00:00",
+   "value": {
+    "overall_status": "SUPPORTED",
+    "question_count": 2,
+    "sub_questions": [
+     {
+      "id": "q1",
+      "question_text": "Which city has the highest number of applications",
+      "resolved_text": "",
+      "answerable": true,
+      "status": "SUPPORTED",
+      "reason": "",
+      "analysis_type": "ranking",
+      "grain": "none",
+      "dimensions": [
+       "City"
+      ],
+      "metrics": [
+       "total_applications"
+      ],
+      "filters": {},
+      "depends_on": [],
+      "dependency_note": "",
+      "expects_chart": true,
+      "chart_hint": "bar"
+     },
+     {
+      "id": "q2",
+      "question_text": "what is its approval rate?",
+      "resolved_text": "",
+      "answerable": true,
+      "status": "SUPPORTED",
+      "reason": "",
+      "analysis_type": "metric",
+      "grain": "none",
+      "dimensions": [
+       "City"
+      ],
+      "metrics": [
+       "approval_rate"
+      ],
+      "filters": {},
+      "depends_on": [
+       "q1"
+      ],
+      "dependency_note": "Uses the city identified in q1",
+      "expects_chart": false,
+      "chart_hint": "none"
+     }
+    ]
+   }
+  },
+  "d8cf2c6e8ad5927f8a2c3ef65231b837fd938231eb359a3ef5f445efd4789e66": {
+   "purpose": "sql_generation",
+   "created_at": "2026-12-01T20:32:56+00:00",
+   "value": {
+    "answerable": true,
+    "status": "SUPPORTED",
+    "reason": "",
+    "sql": "SELECT `City`, SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed','Approved - Pending Disbursal') THEN 1 ELSE 0 END) AS `Approved Applications`, SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed','Approved - Pending Disbursal','Rejected') THEN 1 ELSE 0 END) AS `Decided Applications`, 100.0 * SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed','Approved - Pending Disbursal') THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN `Loan_Status` IN ('Disbursed','Closed','Approved - Pending Disbursal','Rejected') THEN 1 ELSE 0 END), 0) AS `Approval Rate` FROM `my_catalog`.`default`.`finance_loan_dataset` WHERE `City` = 'Noida' GROUP BY `City`",
+    "intent": "Returns the approval rate for the specified city.",
+    "referenced_columns": [
+     "Loan_Status",
+     "City"
+    ],
+    "filters_applied": {
+     "City": "Noida"
+    },
+    "grain": "none",
+    "dimensions": [
+     "City"
+    ],
+    "measures": [
+     {
+      "column": "Approval Rate",
+      "type": "percentage",
+      "numerator": "Approved Applications",
+      "denominator": "Decided Applications"
+     }
+    ],
+    "expected_row_scale": "one row per city",
+    "is_aggregate": true,
+    "self_check": {
+     "columns_valid": true,
+     "denominators_valid": true,
+     "division_guarded": true,
+     "shape_matches_intent": true,
+     "order_deterministic": true
+    },
+    "repair_applied": ""
+   }
+  },
+  "def31c5ddf4cbd0c7b19007c9a8f8b1565a00a9588507840734348238d708787": {
+   "purpose": "insight_narrative",
+   "created_at": "2026-12-01T20:33:04+00:00",
+   "value": {
+    "key_finding": "Approval rate is 68.15% of decided applications [F1, F2].",
+    "detailed_analysis": [
+     "The approval rate of 68.15% indicates that roughly two‑thirds of decided applications are approved [F1, F2].",
+     "With 557 approvals out of 817 decisions, the volume is substantial relative to the total decisions [F1, F2].",
+     "Because the metric is higher_is_better, this rate is considered favorable within the current portfolio context [F1, F2].",
+     "The single aggregate limits visibility into subgroup variation, so no runner‑up margin or dispersion can be assessed [F1, F2].",
+     "The spread is narrow, reflecting a consistent approval outcome across the filtered population [F1, F2]."
+    ],
+    "business_impact": [
+     "An approval rate of 68.15% suggests that a significant portion of applicants are being approved, which may increase portfolio size but also potential credit exposure [F1, F2].",
+     "The volume of 557 approved applications contributes to the overall disbursement potential, supporting growth objectives [F1, F2].",
+     "Maintaining this rate ensures a balance between expansion and risk management within the lending pipeline [F1, F2]."
+    ],
+    "recommended_actions": [
+     {
+      "priority": "Immediate",
+      "action": "Review underwriting criteria to sustain an approval rate of at least 68.15% while monitoring risk indicators",
+      "owner": "Underwriting Team",
+      "timeframe": "30 days",
+      "success_measure": "Approval rate remains at or above 68.15% [F1, F2]",
+      "evidence_ids": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "priority": "Short-term",
+      "action": "Segment approved applications by city to identify any outliers affecting the overall rate",
+      "owner": "Analytics Team",
+      "timeframe": "60 days",
+      "success_measure": "Identify at least one city with an approval rate deviating more than 5% from 68.15% [F1, F2]",
+      "evidence_ids": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "priority": "Strategic",
+      "action": "Implement automated decisioning to standardize the approval process and reduce manual bias",
+      "owner": "Product Management",
+      "timeframe": "90 days",
+      "success_measure": "Approval rate consistency within ±2% of 68.15% [F1, F2]",
+      "evidence_ids": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "priority": "Monitor",
+      "action": "Track approval rate monthly to detect trend shifts",
+      "owner": "Risk Management",
+      "timeframe": "Ongoing",
+      "success_measure": "Monthly approval rate reported and compared to 68.15% baseline [F1, F2]",
+      "evidence_ids": [
+       "F1",
+       "F2"
+      ]
+     }
+    ]
+   }
+  },
+  "e77ec075c2a45f640aaa63010340e53aeb9eadfecd4a364b4aea92f1c0169007": {
+   "purpose": "synthesis",
+   "created_at": "2026-12-01T20:33:22+00:00",
+   "value": {
+    "headline": "Approval rate is 68.1%; city not specified",
+    "answers": [
+     {
+      "id": "q1",
+      "question_text": "Which city has the highest number of applications",
+      "status": "ANSWERED",
+      "answer": "City not provided",
+      "why_not": ""
+     },
+     {
+      "id": "q2",
+      "question_text": "what is its approval rate?",
+      "status": "ANSWERED",
+      "answer": "Approval rate is 68.1%",
+      "why_not": ""
+     }
+    ],
+    "cross_cutting_note": "City data missing, but approval rate computed from available figures."
+   }
+  },
+  "49aa2ded01dc3a668d1b6bf3bb132ca20cd1d111c281560431babfd480e1d724": {
+   "purpose": "response_validation",
+   "created_at": "2026-12-01T20:33:38+00:00",
+   "value": {
+    "verdict": "FAIL",
+    "defects": [
+     {
+      "check": "completeness",
+      "severity": "blocking",
+      "sub_question_id": "q2",
+      "offending_text": "Approved Applications is 557 across 817 decided applications.",
+      "explanation": "Does not provide the approval rate requested."
+     }
+    ],
+    "unanswered_ids": [
+     "q2"
+    ]
+   }
+  }
+ }
+}
